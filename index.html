@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    background:
+      radial-gradient(circle at 15% 20%,#813b78,transparent 40%),
+      radial-gradient(circle at 85% 80%,#493e99,transparent 45%),
+      linear-gradient(135deg,#170e29,#30142f,#17112e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 20px 0;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp linear forwards;
+    opacity: .8;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 480px;
+    padding: 35px 27px;
+    text-align: center;
+    border: 1px solid #ffffff25;
+    border-radius: 28px;
+    background: #ffffff12;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 80px #0006;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(30px) scale(.95);}
+    to {opacity:1;transform:translateY(0) scale(1);}
+}
+
+h1 {
+    color: #ffb4dc;
+    font-size: 27px;
+}
+
+h2 { color: #ffc2e2; }
+
+p {
+    line-height: 1.7;
+    color: #f5ddec;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.18); }
+}
+
+button {
+    width: 100%;
+    border: 1px solid #ffffff25;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 7px 0;
+    background: linear-gradient(120deg,#e85d9f,#a66be8);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+button:hover {
+    transform: scale(1.055);
+    box-shadow: 0 0 25px #ff8acb88;
+    filter: brightness(1.2);
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.secondary {
+    background: #ffffff18;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ffb4dc;
+    background: #ffffff15;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    margin: 15px 0;
+}
+
+input::placeholder { color: #e9c8dd; }
+
+#progress {
+    color: #ffb4dc;
+    font-size: 13px;
+}
+
+.bar {
+    height: 6px;
+    background: #ffffff25;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#fill {
+    height: 100%;
+    background: linear-gradient(90deg,#ff7eb9,#c084fc);
+    width: 0%;
+    transition: .5s;
+}
+
+.question {
+    animation: slide .5s ease;
+}
+
+@keyframes slide {
+    from {opacity:0;transform:translateX(25px);}
+    to {opacity:1;transform:translateX(0);}
+}
+
+.envelope {
+    font-size: 95px;
+    cursor: pointer;
+    animation: envelope 2s infinite;
+}
+
+@keyframes envelope {
+    50% {transform:translateY(-12px) rotate(4deg);}
+}
+
+#noButton {
+    background: linear-gradient(120deg,#77718b,#a49ab5);
+}
+
+.small {
+    font-size: 12px;
+    color: #dcbdd7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="card">
+<div id="content">
+
+    <div class="envelope">💌</div>
+
+    <p class="small">A SPECIAL MESSAGE FOR YOU</p>
+
+    <h1>Someone has something to tell you...</h1>
+
+    <p>
+      Il y a des personnes qui rendent les journées
+      plus belles simplement par leur présence.
+      Et aujourd'hui, ce message est pour toi. ❤️
+    </p>
+
+    <input id="name" placeholder="Ton prénom...">
+
+    <button onclick="start()">Ouvrir ma lettre 💗</button>
+
+    <p class="small">Made with love ✨</p>
+
+</div>
+</div>
+
+<script>
+
+let name = "";
+let current = 0;
+let answers = [];
+let noMoves = 0;
+
+const questions = [
+
+{
+ title:"Une petite curiosité 🌸",
+ text:"Quelle est ta plus grande passion ?",
+ options:["La musique 🎧","Les voyages 🌍","Les films 🎬","La mode ✨","Autre chose 💗"]
+},
+
+{
+ title:"Parlons de toi 💕",
+ text:"Quelle ambiance préfères-tu ?",
+ options:["Une soirée romantique 🌹","Une sortie amusante 😂","Une promenade nocturne 🌙","Une journée tranquille ☁️"]
+},
+
+{
+ title:"Une question importante 🥰",
+ text:"Qu'est-ce qui te fait le plus craquer chez quelqu'un ?",
+ options:["Son sourire 😊","Son humour 😂","Sa gentillesse ❤️","Sa personnalité ✨","Son regard 👀"]
+},
+
+{
+ title:"Et l'amour ? 💗",
+ text:"Crois-tu au véritable amour ?",
+ options:["Oui, énormément ❤️","Peut-être 🌷","Je ne sais pas"]
+},
+
+{
+ title:"Dis-moi... 💌",
+ text:"Est-ce que tu aimes les longues conversations la nuit ?",
+ options:["Oui, jusqu'au matin 🌙","Quand la personne me plaît 🥰","Pas vraiment"]
+},
+
+{
+ title:"Une question romantique 🌹",
+ text:"Quel serait ton rendez-vous idéal ?",
+ options:["Regarder les étoiles ✨","Un dîner romantique 🕯️","Une promenade à deux 🌙","Une aventure improvisée 🌍"]
+},
+
+{
+ title:"Maintenant, parlons de nous 💞",
+ text:"Est-ce que tu aimes passer du temps avec moi ?",
+ options:["Oui, beaucoup ❤️","J'aimerais davantage 🥰","Parfois 😊"]
+},
+
+{
+ title:"Un petit secret 🤫",
+ text:"Est-ce que je t'ai déjà fait sourire sans le savoir ?",
+ options:["Ouiii 😍","Peut-être 👀","Je ne sais plus 😂"]
+},
+
+{
+ title:"Soyons sincères ❤️",
+ text:"Est-ce que tu penses parfois à moi ?",
+ options:["Oui, souvent 💗","De temps en temps 🌸","Pas vraiment"]
+},
+
+{
+ title:"Une question toute douce 🥺",
+ text:"Est-ce que tu aimerais apprendre à mieux me connaître ?",
+ options:["Avec grand plaisir ❤️","Pourquoi pas 🥰","Je préfère rester ami(e)"]
+},
+
+{
+ title:"Un peu de courage 💘",
+ text:"Est-ce que tu pourrais développer des sentiments pour moi ?",
+ options:["Oui, peut-être 💗","Le temps nous le dira 🌷","Je ne sais pas"]
+},
+
+{
+ title:"La question que je voulais te poser...",
+ text:"Est-ce que tu m'aimes ? ❤️",
+ options:["Oui, énormément 😍","Je commence à t'aimer 💕","Je ne sais pas encore"]
+},
+
+{
+ title:"Mon cœur a une dernière question 💍",
+ text:"Est-ce que tu voudrais essayer de construire une belle histoire avec moi ?",
+ options:["OUIIIII ❤️","J'aimerais prendre mon temps 🌹","Non, merci ❤️"]
+}
+
+];
+
+function start() {
+
+    name = document.getElementById("name").value.trim();
+
+    if(!name) {
+        alert("Tu dois écrire ton prénom ❤️");
+        return;
+    }
+
+    document.getElementById("content").innerHTML = `
+      <div class="question">
+        <div class="heart">💗</div>
+        <h1>Bienvenue ${name} !</h1>
+        <p>
+        Cette petite lettre contient quelques questions,
+        quelques pensées et surtout un peu de sincérité.
+        Réponds avec ton cœur, sans pression. ❤️
+        </p>
+        <button onclick="showQuestion()">Découvrir les questions ✨</button>
+      </div>
+    `;
+}
+
+function showQuestion() {
+
+    let q = questions[current];
+
+    let html = `
+      <div class="question">
+      <p id="progress">QUESTION ${current+1} / ${questions.length}</p>
+
+      <div class="bar">
+        <div id="fill" style="width:${(current/questions.length)*100}%"></div>
+      </div>
+
+      <div class="heart">💗</div>
+      <h1>${q.title}</h1>
+      <p>${name}, ${q.text}</p>
+    `;
+
+    q.options.forEach((option,index) => {
+
+        let isLast = current === questions.length-1;
+        let isNo = isLast && index === 2;
+
+        html += `
+        <button ${isNo ? 'id="noButton"' : ''}
+        onclick="answer(${index})">
+        ${option}
+        </button>
+        `;
+
+    });
+
+    html += `
+      <p class="small">Choisis la réponse qui te correspond vraiment 💕</p>
+      </div>
+    `;
+
+    document.getElementById("content").innerHTML = html;
+
+    if(current === questions.length-1) {
+        activateNo();
+    }
+}
+
+function activateNo() {
+
+    const btn = document.getElementById("noButton");
+
+    btn.addEventListener("mouseenter", () => {
+
+        if(noMoves < 3) {
+
+            noMoves++;
+
+            const x = Math.random()*24-12;
+            const y = Math.random()*12-6;
+
+            btn.style.transform =
+                `translate(${x}px,${y}px) rotate(${x/3}deg)`;
+
+        } else {
+            btn.style.transform = "scale(1)";
+        }
+
+    });
+
+    btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "translate(0,0)";
+    });
+
+}
+
+function answer(index) {
+
+    answers.push({
+        question:questions[current].text,
+        response:questions[current].options[index]
+    });
+
+    current++;
+
+    if(current < questions.length) {
+        showQuestion();
+    } else {
+        finish();
+    }
+
+}
+
+function finish() {
+
+    let final = answers[answers.length-1].response;
+
+    document.getElementById("content").innerHTML = `
+      <div class="question">
+        <div class="heart">💖</div>
+
+        <h1>Merci ${name}...</h1>
+
+        <p>
+        Tu as pris le temps de répondre à toutes
+        mes questions et ça compte beaucoup.
+        </p>
+
+        <h2>Ta réponse finale :</h2>
+
+        <h2>${final}</h2>
+
+        <p>
+        Peu importe ta réponse, je respecte tes sentiments.
+        Ce qui compte, c'est d'être sincère. ❤️
+        </p>
+
+        <button onclick="showResults()">Lire toutes tes réponses 💌</button>
+
+        <button class="secondary" onclick="location.reload()">Recommencer 🔄</button>
+      </div>
+    `;
+
+    for(let i=0;i<35;i++) createParticle();
+}
+
+function showResults() {
+
+    let html = `
+      <div class="question">
+      <div class="heart">💌</div>
+      <h1>Notre petit questionnaire</h1>
+    `;
+
+    answers.forEach((a,i) => {
+        html += `
+        <p>
+        <b>${i+1}. ${a.question}</b><br>
+        ✨ ${a.response}
+        </p>
+        `;
+    });
+
+    html += `
+      <button onclick="location.reload()">Recommencer 💗</button>
+      </div>
+    `;
+
+    document.getElementById("content").innerHTML = html;
+}
+
+function createParticle() {
+
+    const p = document.createElement("div");
+
+    p.className = "particle";
+
+    p.textContent = ["💗","💕","✨","💖","🌸"][
+      Math.floor(Math.random()*5)
+    ];
+
+    p.style.left = Math.random()*100+"vw";
+    p.style.fontSize = (14+Math.random()*25)+"px";
+    p.style.animationDuration = (5+Math.random()*6)+"s";
+
+    document.getElementById("particles").appendChild(p);
+
+    setTimeout(()=>p.remove(),11000);
+}
+
+setInterval(createParticle,650);
+
+</script>
+</body>
+</html>
